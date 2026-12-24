@@ -1,99 +1,85 @@
 <!DOCTYPE html>
-
+<html lang="en">
 <head>
-    <title>The CS corner</title>
-    <link rel="stylesheet" href="webdev.css">
-  
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>APIs, part 1 · The CS Corner</title>
+  <meta name="description" content="What an API is, REST, and the HTTP methods GET, POST, PUT, PATCH and DELETE with fetch examples.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Kalam:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="webdev.css">
 </head>
-
 <body>
-<ul>
-  <li><a href="Javascript 1.html">Javascript(1)</a></li>
-  <li><a href="index.html">API's(1)</a></li>
-  <li><a href="API_2.html">API's(2)</a></li>
-  <li><a href="Firebase.html">Firebase Tutorial</a></li>
-</ul>
+<div class="site">
+  <nav class="sidebar" aria-label="Lessons">
+    <a class="brand" href="index.html">The CS Corner<small>Beginner notes on web development</small></a>
+    <ol class="lessons">
+      <li><a href="Javascript%201.html">JavaScript basics</a></li>
+      <li><a href="index.html">APIs, part 1</a></li>
+      <li><a href="API_2.html">APIs, part 2 <span class="soon">soon</span></a></li>
+      <li><a href="Firebase.html">Firebase <span class="soon">soon</span></a></li>
+    </ol>
+  </nav>
+  <main>
+    <h1>APIs, part 1</h1>
+    <p class="lede">What an API is, and how to talk to one with <code>fetch</code>.</p>
 
+    <section>
+      <h2>What is an API?</h2>
+      <p>An <strong>API</strong> (Application Programming Interface) is a set of rules for using another piece of software. Instead of building payments or maps from scratch, you call a service that already does it.</p>
+      <p>APIs expose <strong>endpoints</strong>, addressed by <strong>URIs</strong> (Uniform Resource Identifiers): unique addresses for each resource.</p>
+      <p>The simplest call in JavaScript:</p>
+<pre><code>fetch(URL)</code></pre>
+    </section>
 
-    <h1>API's lesson 1</h1>
-    <h3>API- Application Programming Interfaces</h3>
-    <p>Set of rules used to intergrated external software services(payment,maps) without building their own services from scratch.</p>
-    <p>Endpoints/URI's - URI's- Uniform resource identifier - unique identifers for resources.  </p>
-    <h3>Example</h3>
-    <pre><code id="code">fetch(URL)</code></pre>
+    <section>
+      <h2>REST APIs</h2>
+      <p><strong>REST</strong> (Representational State Transfer) is the most common style of API. It uses HTTPS to send requests to a server and get data back.</p>
+<pre><code>Client (you)  →  Server: request to read or change data
+Server        →  Client: response confirming what happened</code></pre>
+    </section>
 
-    <button onclick="copyCode('code')">Copy</button>
-    
-    
-    <h2>Main types of API's</h2>
-    <h4>REST- Representational State Transfer - uses https to fetch data from a external server </h4>
-    <pre><code id ="code2">Client(user/coder)-> Server: request/interacts with data -> Client : confirms on action on data</code></pre>
-    <button onclick="copyCode('code2')">Copy</button>
-    
-    <h3>HTTP methods</h3>
-    <p>"GET"- retrives data from a collection of data (read)</p>
-    <pre><code id ="code3">
-        fetch('https://api.example.com/data')</code>
-    </pre>
-    <button onclick="copyCode('code3')">Copy</button>
-    
-    <p>"POST" - creates a new resource within the collection (write)</p>
-    <pre><code id ="code4">
-        fetch('https://api.example.com/data',{ <br>
-           method : 'POST', <br>
-           body: JSON.stringify({name:'Yadav'})
-        })
-    </code></pre>
-    <button onclick="copyCode('code4')">Copy</button>
+    <section>
+      <h2>HTTP methods</h2>
+      <p>The method tells the server what you want to do with the data.</p>
 
-    <p>"PUT" - updates an existing resource (complete overhaul)</p>
-    <pre><code id ="code5">
-        fetch('https://api.example.com/data',{<br>
-            method: 'PUT',<br>
-            body: JSON.stringify ({name:'Yadav Updated',age :21})
-        })
-    </code></pre>
-    <button onclick="copyCode('code5')">Copy</button>
+      <h3><span class="method">GET</span>: read data</h3>
+      <p>Retrieves data from a collection.</p>
+<pre><code>fetch('https://api.example.com/data')</code></pre>
 
-    <p>"PATCH" - performs a partial change - "patch work change" (update)</p>
-    <pre><code id ="code6">
-        fetch('https://api.example.com/data',{<br>
-            method:'PATCH',<br>
-            body: JSON.stringify ({age :22})
-    })
-    </code></pre>
-    <button onclick="copyCode('code6')">Copy</button>
+      <h3><span class="method">POST</span>: create data</h3>
+      <p>Adds a new resource to the collection.</p>
+<pre><code>fetch('https://api.example.com/data', {
+  method: 'POST',
+  body: JSON.stringify({ name: 'Yadav' })
+})</code></pre>
 
-    <p>"Delete" - the 'nuke' deletes a resource</p>
-    <pre><code  id ="code7">
-        fetch('https://api.example.com/data',{<br>
-            method:'DELETE', <br>
-        })
-    </code></pre>
-    <button onclick="copyCode('code7')">Copy</button><br>
-    <br>
+      <h3><span class="method">PUT</span>: replace data</h3>
+      <p>Updates an existing resource by replacing all of it.</p>
+<pre><code>fetch('https://api.example.com/data', {
+  method: 'PUT',
+  body: JSON.stringify({ name: 'Yadav Updated', age: 21 })
+})</code></pre>
 
+      <h3><span class="method">PATCH</span>: update part of the data</h3>
+      <p>Changes only the fields you send, like a patch.</p>
+<pre><code>fetch('https://api.example.com/data', {
+  method: 'PATCH',
+  body: JSON.stringify({ age: 22 })
+})</code></pre>
 
-    <a class ="highlight" href="">Making your own REST API</a>
-    
+      <h3><span class="method">DELETE</span>: remove data</h3>
+      <p>The nuke: deletes the resource.</p>
+<pre><code>fetch('https://api.example.com/data', {
+  method: 'DELETE'
+})</code></pre>
+    </section>
 
-
-
-    <footer>
-    <p>Created by Yadav Singh</p>
-    </footer>
-    
+    <nav class="next" aria-label="Lesson navigation"><a href="Javascript%201.html">Previous: JavaScript basics</a><a href="API_2.html">Next: building your own REST API</a></nav>
+    <footer><p>Written by Yadav Singh, to learn CS by teaching it.</p></footer>
+  </main>
+</div>
+<script src="site.js"></script>
 </body>
-
-<script>
-function copyCode(codeid){
-    const code =document.getElementById(codeid).innerText;
-    navigator.clipboard.writeText(code)
-        .then(()=>alert('Copied'))
-        .catch(err=>console.error('failed',err));
-}
-</script>
-
-
-
 </html>
